@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viettel Digital Portal - Cổng Tiện Ích & Gói Cước Toàn Diện</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --viettel-red: #EE0033;
+            --viettel-red-hover: #CC002B;
+            --dark-bg: #1A1A1A;
+            --light-bg: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-main: #222222;
+            --text-muted: #666666;
+            --border-color: #EAEAEA;
+            --gold: #FFC107;
+            --green: #28A745;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- 1. HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--viettel-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul a:hover, nav ul a.active {
+            color: var(--viettel-red);
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-header {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            border-color: var(--viettel-red);
+            color: var(--viettel-red);
+        }
+
+        .btn-login:hover {
+            background-color: var(--viettel-red);
+            color: white;
+        }
+
+        /* --- 2. HERO BANNER SECTION --- */
+        .hero-section {
+            background: linear-gradient(135deg, #111 0%, #333 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-section h1 span {
+            color: var(--viettel-red);
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            opacity: 0.85;
+            margin-bottom: 30px;
+        }
+
+        /* --- 3. QUICK UTILITIES --- */
+        .utilities-section {
+            max-width: 1200px;
+            margin: -40px auto 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .utilities-grid {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 30px 10px;
+            text-align: center;
+        }
+
+        .utility-item {
+            border-right: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .utility-item:last-child {
+            border-right: none;
+        }
+
+        .utility-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .utility-icon {
+            font-size: 2.2rem;
+            color: var(--viettel-red);
+            margin-bottom: 12px;
+        }
+
+        .utility-item h4 {
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+        }
+
+        .utility-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- 4. CORE PACKAGE HUB --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            background: #EFEFEF;
+            padding: 6px;
+            border-radius: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .filter-btn.active {
+            background-color: var(--viettel-red);
+            color: white;
+            box-shadow: 0 4px 10px rgba(238,0,51,0.25);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: var(--viettel-red);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .badge-hot { background-color: var(--viettel-red); }
+        .badge-combo { background-color: var(--green); }
+        .badge-normal { background-color: #6c757d; }
+
+        .card-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .card-price {
+            font-size: 1.4rem;
+            color: var(--viettel-red);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .card-price span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 25px;
+            flex-grow: 1;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .card-features li {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: #444;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .card-features li i {
+            color: var(--green);
+            margin-top: 4px;
+        }
+
+        .btn-action {
+            background-color: var(--viettel-red);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .btn-action:hover {
+            background-color: var(--viettel-red-hover);
+        }
+
+        /* --- 5. FIXED LINE INTERNET & TV ECOSYSTEM --- */
+        .ecosystem-section {
+            background-color: white;
+            padding: 60px 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .ecosystem-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .eco-card {
+            background: var(--light-bg);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .eco-icon {
+            font-size: 3.5rem;
+            color: var(--viettel-red);
+            background: white;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .eco-info h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .eco-info p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px; }
+        .eco-link { color: var(--viettel-red); text-decoration: none; font-weight: bold; font-size: 0.95rem; }
+
+        /* --- 6. FOOTER --- */
+        footer {
+            background-color: var(--dark-bg);
+            color: #A0A0A0;
+            padding: 50px 20px 20px 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 30px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h4 { color: white; margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: #A0A0A0; text-decoration: none; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: white; }
+
+        @media (max-width: 992px) {
+            .utilities-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .utility-item { border-right: none; }
+            .ecosystem-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* --- 7. MODAL ĐĂNG NHẬP / ĐĂNG KÝ --- */
+        .modal-overlay {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover { color: var(--viettel-red); }
+
+        .modal-header { text-align: center; margin-bottom: 25px; }
+        .modal-header h3 { font-size: 1.4rem; color: var(--viettel-red); margin-bottom: 5px; }
+        .modal-header p { font-size: 0.9rem; color: var(--text-muted); }
+
+        .form-group { margin-bottom: 15px; }
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .form-input:focus { border-color: var(--viettel-red); }
+
+        .auth-step { display: none; }
+        .auth-step.active { display: block; animation: fadeIn 0.4s ease; }
+
+        .btn-text {
+            background: none; border: none; color: var(--text-muted);
+            width: 100%; cursor: pointer; margin-top: 15px;
+            text-decoration: underline; font-size: 0.9rem;
+        }
+
+        /* User Profile Header (Sau khi đăng nhập) */
+        .user-profile { display: none; align-items: center; gap: 10px; cursor: pointer; }
+        .user-avatar { 
+            width: 35px; height: 35px; 
+            background: var(--viettel-red); color: white; 
+            border-radius: 50%; display: flex; 
+            justify-content: center; align-items: center; 
+        }
+        .user-info { display: flex; flex-direction: column; text-align: right; }
+        .user-name { font-weight: bold; font-size: 0.9rem; color: var(--text-main); }
+        .user-phone { font-size: 0.75rem; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-area">Viettel Portal</a>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Trang chủ</a></li>
+                    <li><a href="#packages-section">Gói Di Động</a></li>
+                    <li><a href="#fixed-section">Internet Cáp Quang</a></li>
+                    <li><a href="#">Dịch vụ số</a></li>
+                    <li><a href="#">Tin tức mới</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons" id="header-auth-area">
+                <button class="btn-header btn-login" id="btnLoginHeader" onclick="openModal()">
+                    <i class="fa-regular fa-user"></i> My Viettel
+                </button>
+
+                <div class="user-profile" id="userProfileHeader">
+                    <div class="user-info">
+                        <span class="user-name">Khách hàng</span>
+                        <span class="user-phone" id="headerPhoneNum">098***</span>
+                    </div>
+                    <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-container">
+            <h1>KỶ NGUYÊN SỐ <span>VIETTEL 5G</span></h1>
+            <p>Hạ tầng siêu kết nối - Kiến tạo tương lai số Việt Nam. Đăng ký nhận hàng loạt ưu đãi độc quyền dành riêng cho thuê bao của bạn.</p>
+        </div>
+    </section>
+
+    <section class="utilities-section">
+        <div class="utilities-grid">
+            <div class="utility-item">
+                <div class="utility-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h4>Tra Cứu Gói Cước</h4>
+                <p>Nhập số điện thoại kiểm tra ưu đãi</p>
+            </div>
+            <div class="utility-item">
+                <div class="utility-icon"><i class="fa-solid fa-credit-card"></i></div>
+                <h4>Nạp Thẻ Trực Tuyến</h4>
+                <p>Chiết khấu lên tới 5% qua tài khoản ngân hàng</p>
+            </div>
+            <div class="utility-item">
+                <div class="utility-icon"><i class="fa-solid fa-sim-card"></i></div>
+                <h4>Đổi Sim 5G miễn phí</h4>
+                <p>Giao sim tận nhà trong 48h</p>
+            </div>
+            <div class="utility-item">
+                <div class="utility-icon"><i class="fa-solid fa-headset"></i></div>
+                <h4>Hỗ Trợ Khách Hàng</h4>
+                <p>Giải đáp thắc mắc trực tuyến 24/7</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container" id="packages-section">
+        <div class="section-heading">
+            <h2>Hệ thống Gói Cước Di Động Toàn Diện</h2>
+            <p style="color: var(--text-muted);">Lọc nhanh theo nhu cầu sử dụng của bạn</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterPackages('all')">Tất Cả Gói Cước</button>
+            <button class="filter-btn" onclick="filterPackages('5g')">Gói Siêu Tốc 5G</button>
+            <button class="filter-btn" onclick="filterPackages('combo')">Combo Thoại + Data</button>
+            <button class="filter-btn" onclick="filterPackages('short')">Data Ngắn Ngày</button>
+        </div>
+
+        <div class="packages-grid" id="pkg-grid">
+            <div class="card" data-category="5g">
+                <div class="card-badge badge-hot">SIÊU TỐC 5G</div>
+                <div class="card-name">5G135</div>
+                <div class="card-price">135.000đ <span>/ 30 Ngày</span></div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-circle-check"></i> <b>4 GB / Ngày</b> dữ liệu tốc độ cao</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Miễn phí xem ứng dụng TV360 Basic</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Miễn phí 20GB không gian lưu trữ MyBox</li>
+                </ul>
+                <button class="btn-action btn-register" data-pkg-name="5G135">Đăng ký ngay</button>
+            </div>
+
+            <div class="card" data-category="5g">
+                <div class="card-badge badge-hot">ƯU TIÊN PING THẤP</div>
+                <div class="card-name">5G150</div>
+                <div class="card-price">150.000đ <span>/ 30 Ngày</span></div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-circle-check"></i> <b>6 GB / Ngày</b> dữ liệu tốc độ cao</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Miễn phí gọi nội mạng cuộc gọi &lt; 10 phút</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Ưu tiên băng thông chơi game mượt mà</li>
+                </ul>
+                <button class="btn-action btn-register" data-pkg-name="5G150">Đăng ký ngay</button>
+            </div>
+
+            <div class="card" data-category="combo">
+                <div class="card-badge badge-combo">COMBO BÁN CHẠY</div>
+                <div class="card-name">V120B</div>
+                <div class="card-price">120.000đ <span>/ 30 Ngày</span></div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-circle-check"></i> <b>1.5 GB / Ngày</b> dung lượng ổn định</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Miễn phí tất cả cuộc gọi nội mạng &lt; 10 Phút</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Có thêm 50 phút gọi ngoại mạng</li>
+                </ul>
+                <button class="btn-action btn-register" data-pkg-name="V120B">Đăng ký ngay</button>
+            </div>
+
+            <div class="card" data-category="combo">
+                <div class="card-badge badge-combo">COMBO ĐỈNH CAO</div>
+                <div class="card-name">V200B</div>
+                <div class="card-price">200.000đ <span>/ 30 Ngày</span></div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-circle-check"></i> <b>8 GB / Ngày</b> cực khủng</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Miễn phí hoàn toàn cuộc gọi nội mạng &lt; 20 phút</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Khuyến mãi 100 phút ngoại mạng</li>
+                </ul>
+                <button class="btn-action btn-register" data-pkg-name="V200B">Đăng ký ngay</button>
+            </div>
+
+            <div class="card" data-category="short">
+                <div class="card-badge badge-normal">TIẾT KIỆM NGÀY</div>
+                <div class="card-name">1N</div>
+                <div class="card-price">10.000đ <span>/ 24 Giờ</span></div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-circle-check"></i> <b>5 GB / Ngày</b> tha hồ lướt mạng</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Miễn phí gọi nội mạng không giới hạn</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Miễn phí SMS nội mạng</li>
+                </ul>
+                <button class="btn-action btn-register" data-pkg-name="1N">Đăng ký ngay</button>
+            </div>
+
+            <div class="card" data-category="short">
+                <div class="card-badge badge-normal">DU LỊCH NGẮN NGÀY</div>
+                <div class="card-name">7N</div>
+                <div class="card-price">70.000đ <span>/ 7 Ngày</span></div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-circle-check"></i> <b>35 GB Tốc độ cao</b> (Chia đều 5GB/ngày)</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Miễn phí gọi nội mạng &lt; 10 phút/cuộc</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Tặng kèm 35 phút gọi ngoại mạng</li>
+                </ul>
+                <button class="btn-action btn-register" data-pkg-name="7N">Đăng ký ngay</button>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="ecosystem-section" id="fixed-section">
+        <div class="ecosystem-container">
+            <div class="section-heading">
+                <h2>Giải Pháp Internet Cố Định & Giải Trí Gia Đình</h2>
+                <p style="color: var(--text-muted);">Nâng tầm trải nghiệm số cho ngôi nhà của bạn</p>
+            </div>
+            
+            <div class="ecosystem-grid">
+                <div class="eco-card">
+                    <div class="eco-icon"><i class="fa-solid fa-wifi"></i></div>
+                    <div class="eco-info">
+                        <h3>Internet Cáp Quang Gia Đình (SUN1)</h3>
+                        <p>Băng thông tốc độ cao 150Mbps ổn định. Trang bị miễn phí Modem Wifi đời mới 2 băng tần. Thích hợp từ 4-6 thiết bị cùng truy cập.</p>
+                        <a href="#" class="eco-link">Tìm hiểu thêm <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="eco-card">
+                    <div class="eco-icon"><i class="fa-solid fa-tv"></i></div>
+                    <div class="eco-info">
+                        <h3>Truyền Hình Số Thông Minh TV360</h3>
+                        <p>Xem hơn 170 kênh truyền hình trong nước và quốc tế đặc sắc. Kho phim bom tấn 4K cập nhật mỗi ngày. Miễn phí cước Data 4G/5G Viettel.</p>
+                        <a href="#" class="eco-link">Tìm hiểu thêm <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 style="color: var(--viettel-red); font-weight: 900;">VIETTEL TELECOM</h4>
+                <p style="line-height: 1.8; font-size: 0.85rem;">Cơ quan chủ quản: Tổng Công ty Viễn thông Viettel (Viettel Telecom) - Chi nhánh Tập đoàn Công nghiệp - Viễn thông Quân đội.</p>
+                <p style="margin-top: 15px; font-size: 0.85rem;"><i class="fa-solid fa-phone"></i> Tổng đài hỗ trợ miễn phí: 18008098</p>
+            </div>
+            <div class="footer-col">
+                <h4>Dịch Vụ Di Động</h4>
+                <ul>
+                    <li><a href="#">Gói cước Data 5G</a></li>
+                    <li><a href="#">Dịch vụ Chuyển mạng giữ số</a></li>
+                    <li><a href="#">Mua sim số đẹp trực tuyến</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Dịch Vụ Cố Định</h4>
+                <ul>
+                    <li><a href="#">Internet Cáp quang FTTH</a></li>
+                    <li><a href="#">Truyền hình TV360</a></li>
+                    <li><a href="#">Combo Internet + TV</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ Trợ Khách Hàng</h4>
+                <ul>
+                    <li><a href="#">Tìm kiếm cửa hàng gần nhất</a></li>
+                    <li><a href="#">Ứng dụng My Viettel</a></li>
+                    <li><a href="#">Chính sách bảo mật thông tin</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; font-size: 0.8rem; color: #666; margin-top: 20px;">
+            © 2026 Viettel Telecom. Tất cả các quyền được bảo lưu. Đây là giao diện mẫu phục vụ phát triển Web.
+        </div>
+    </footer>
+
+    <div id="authModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h3>Đăng nhập / Đăng ký</h3>
+                <p>Sử dụng số điện thoại của bạn để tiếp tục</p>
+            </div>
+
+            <div id="step-phone" class="auth-step active">
+                <div class="form-group">
+                    <input type="tel" id="phoneInput" class="form-input" placeholder="Nhập số điện thoại (VD: 098...)" maxlength="10">
+                </div>
+                <button class="btn-action" onclick="sendOTP()">Nhận mã OTP</button>
+            </div>
+
+            <div id="step-otp" class="auth-step">
+                <p style="font-size: 0.9rem; margin-bottom: 15px; text-align: center;">Mã OTP đã được gửi đến số <br><b id="displayPhone" style="font-size:1.1rem; color: var(--text-main);"></b></p>
+                <div class="form-group">
+                    <input type="text" id="otpInput" class="form-input" placeholder="Nhập mã OTP (Mặc định: 123456)" maxlength="6">
+                </div>
+                <button class="btn-action" onclick="verifyOTP()">Xác nhận đăng nhập</button>
+                <button class="btn-text" onclick="backToPhone()">Đổi số điện thoại khác</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="noticeModal" class="modal-overlay">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close-modal" onclick="closeNoticeModal()">&times;</span>
+            <div class="modal-header">
+                <h3>Thông báo hệ thống</h3>
+                <p style="margin-top: 15px; font-size: 1.05rem; color: var(--text-main); line-height: 1.5;">
+                    Vui lòng đăng nhập tài khoản My Viettel để thực hiện chức năng đăng ký gói cước!
+                </p>
+            </div>
+            <button class="btn-action" onclick="switchToLogin()" style="margin-top: 10px;">Đăng nhập ngay</button>
+        </div>
+    </div>
+    
+
+    <script>
+        // TRẠNG THÁI ĐĂNG NHẬP HỆ THỐNG
+        let isLoggedIn = false; 
+        let currentUserPhone = '';
+
+        // 1. Logic Lọc Gói Cước
+        function filterPackages(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'fadeIn 0.4s ease forwards';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Logic Đăng Nhập / OTP
+        const authModal = document.getElementById('authModal');
+        const noticeModal = document.getElementById('noticeModal');
+        const stepPhone = document.getElementById('step-phone');
+        const stepOtp = document.getElementById('step-otp');
+
+        function openModal() {
+            authModal.style.display = 'flex';
+            stepPhone.classList.add('active');
+            stepOtp.classList.remove('active');
+            document.getElementById('phoneInput').value = '';
+            document.getElementById('phoneInput').focus();
+        }
+
+        function closeModal() {
+            authModal.style.display = 'none';
+        }
+
+        // Hàm mở và đóng Modal Thông báo đăng nhập
+        function openNoticeModal() {
+            noticeModal.style.display = 'flex';
+        }
+
+        function closeNoticeModal() {
+            noticeModal.style.display = 'none';
+        }
+
+        // Hàm chuyển nhanh từ popup thông báo sang form nhập SĐT đăng nhập
+        function switchToLogin() {
+            closeNoticeModal();
+            openModal();
+        }
+
+        window.onclick = function(event) {
+            if (event.target === authModal) {
+                closeModal();
+            }
+            if (event.target === noticeModal) {
+                closeNoticeModal();
+            }
+        }
+
+        function sendOTP() {
+            const phoneInput = document.getElementById('phoneInput').value.trim();
+            const phoneRegex = /^(0)[0-9]{9}$/; 
+            if (!phoneRegex.test(phoneInput)) {
+                alert("Vui lòng nhập đúng định dạng số điện thoại (10 số, bắt đầu bằng số 0).");
+                return;
+            }
+
+            currentUserPhone = phoneInput;
+            document.getElementById('displayPhone').innerText = phoneInput;
+            
+            stepPhone.classList.remove('active');
+            stepOtp.classList.add('active');
+            document.getElementById('otpInput').value = '';
+            document.getElementById('otpInput').focus();
+        }
+
+        function backToPhone() {
+            stepOtp.classList.remove('active');
+            stepPhone.classList.add('active');
+        }
+
+        function verifyOTP() {
+            const otpInput = document.getElementById('otpInput').value.trim();
+            
+            if (otpInput === '123456') {
+                alert("Đăng nhập thành công!");
+                isLoggedIn = true; // Cập nhật trạng thái hệ thống thành ĐÃ ĐĂNG NHẬP
+                closeModal();
+                
+                document.getElementById('btnLoginHeader').style.display = 'none';
+                const userProfile = document.getElementById('userProfileHeader');
+                userProfile.style.display = 'flex';
+                
+                const maskedPhone = currentUserPhone.substring(0, 3) + "***" + currentUserPhone.substring(7);
+                document.getElementById('headerPhoneNum').innerText = maskedPhone;
+            } else {
+                alert("Mã OTP không chính xác. Vui lòng nhập '123456' để thử nghiệm.");
+            }
+        }
+
+        // 3. Logic Xử Lý Click Nút "Đăng ký ngay" Tại Các Gói Cước
+        document.querySelectorAll('.btn-register').forEach(button => {
+            button.addEventListener('click', function() {
+                const pkgName = this.getAttribute('data-pkg-name');
+                
+                if (!isLoggedIn) {
+                    // TRƯỜNG HỢP 1: Chưa đăng nhập -> Hiện popup thông báo
+                    openNoticeModal();
+                } else {
+                    // TRƯỜNG HỢP 2: Đã đăng nhập -> Hiện cú pháp và xác nhận tự động đăng ký
+                    const userConfirm = confirm(`HỆ THỐNG XÁC NHẬN:\nBạn có chắc chắn muốn đăng ký gói cước ${pkgName} cho số thuê bao ${currentUserPhone} không?\n\n(Cú pháp tin nhắn gốc: Soạn ${pkgName} gửi 191)`);
+                    
+                    if (userConfirm) {
+                        // Mô phỏng quá trình xử lý gửi lệnh API hoặc trừ tiền tài khoản từ backend
+                        alert(`Đăng ký thành công!\nSố thuê bao ${currentUserPhone} đã kích hoạt thành công gói cước ${pkgName}. Cảm ơn bạn đã sử dụng dịch vụ Viettel!`);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
