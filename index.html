@@ -484,6 +484,57 @@
         .user-info { display: flex; flex-direction: column; text-align: right; }
         .user-name { font-weight: bold; font-size: 0.9rem; color: var(--text-main); }
         .user-phone { font-size: 0.75rem; color: var(--text-muted); }
+        
+        /* --- 8. FLOATING CONTACT BUTTONS --- */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px; 
+            right: 30px;  
+            display: flex;
+            flex-direction: column;
+            gap: 15px; 
+            z-index: 9999; 
+        }
+
+        .contact-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            font-size: 24px;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .contact-btn.phone {
+            background-color: #28a745; 
+            color: white;
+            animation: pulse 1.5s infinite; 
+        }
+        
+        .contact-btn.phone i {
+            font-size: 20px;
+        }
+        
+        .contact-btn.zalo {
+            background-color: white;
+        }
+        .contact-btn.messenger {
+            background-color: white;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(40, 167, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+        }
     </style>
 </head>
 <body>
@@ -702,6 +753,18 @@
         </div>
     </footer>
 
+    <div class="floating-contact">
+        <a href="tel:0987654321" class="contact-btn phone" target="_blank" title="Gọi ngay">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://zalo.me/0971101495" class="contact-btn zalo" target="_blank" title="Chat Zalo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo" width="30">
+        </a>
+        <a href="https://m.me/ten.tai.khoan.cua.ban" class="contact-btn messenger" target="_blank" title="Chat Messenger">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg" alt="Messenger" width="30">
+        </a>
+    </div>
+
     <div id="authModal" class="modal-overlay">
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal()">&times;</span>
@@ -741,7 +804,6 @@
         </div>
     </div>
     
-
     <script>
         // TRẠNG THÁI ĐĂNG NHẬP HỆ THỐNG
         let isLoggedIn = false; 
@@ -846,6 +908,7 @@
                 alert("Mã OTP không chính xác. Vui lòng nhập '123456' để thử nghiệm.");
             }
         }
+    
 
         // 3. Logic Xử Lý Click Nút "Đăng ký ngay" Tại Các Gói Cước
         document.querySelectorAll('.btn-register').forEach(button => {
